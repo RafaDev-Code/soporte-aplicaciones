@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "Soporte de aplicaciones · Reglas de respuesta",
+    "description": "Práctica local. Levantar Sales Lead Assistant con APP_MODE=mock. Sin datos de personas ni credenciales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Simulación local",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/config",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "config"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Contenido JSON\", function () { pm.response.to.be.json; });",
+              "const body = pm.response.json();",
+              "pm.test(\"APP_MODE en mock y sin uso de OpenAI\", function () { pm.expect(body.app_mode).to.equal(\"mock\"); pm.expect(body.openai_configurado).to.equal(false); });",
+              "if(body.app_mode !== \"mock\" || body.openai_configurado !== false) { pm.execution.setNextRequest(null); }",
+              "console.log(JSON.stringify(body));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Precio y respuesta directa",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/responder/price_question/direct",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "responder",
+            "price_question",
+            "direct"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Contenido JSON\", function () { pm.response.to.be.json; });",
+              "const body = pm.response.json();",
+              "pm.test(\"Mensaje y estilo correctos\", function () { pm.expect(body.id_mensaje).to.equal(\"price_question\"); pm.expect(body.id_estilo).to.equal(\"direct\"); });",
+              "pm.test(\"Solicita alcance y plazo\", function () { pm.expect(body.respuesta).to.include(\"alcance\").and.to.include(\"plazo\"); });",
+              "console.log(JSON.stringify(body));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Precio y llamada no permitida",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/responder/price_question/schedule_call",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "responder",
+            "price_question",
+            "schedule_call"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Contenido JSON\", function () { pm.response.to.be.json; });",
+              "const body = pm.response.json();",
+              "pm.test(\"Incompatibilidad explicada\", function () { pm.expect(body.detail).to.equal(\"Este estilo no aplica al mensaje elegido\"); });",
+              "pm.test(\"Sin respuesta comercial\", function () { pm.expect(body).not.to.have.property(\"respuesta\"); });",
+              "console.log(JSON.stringify(body));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Llamada válida para una demo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/responder/demo_request/schedule_call",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "responder",
+            "demo_request",
+            "schedule_call"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Contenido JSON\", function () { pm.response.to.be.json; });",
+              "const body = pm.response.json();",
+              "pm.test(\"Mismo estilo, otro tipo de mensaje\", function () { pm.expect(body.id_mensaje).to.equal(\"demo_request\"); pm.expect(body.id_estilo).to.equal(\"schedule_call\"); pm.expect(body.respuesta).to.include(\"llamada\"); });",
+              "console.log(JSON.stringify(body));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Estilo inexistente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/responder/price_question/no_existe",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "responder",
+            "price_question",
+            "no_existe"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Contenido JSON\", function () { pm.response.to.be.json; });",
+              "const body = pm.response.json();",
+              "pm.test(\"Se distingue un código desconocido de una combinación inválida\", function () { pm.expect(body.detail).to.equal(\"Estilo no encontrado\"); });",
+              "console.log(JSON.stringify(body));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

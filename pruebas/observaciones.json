@@ -1,0 +1,303 @@
+{
+  "fechaUTC": "2026-12-29T15:21:27.638Z",
+  "motor": "Chromium 159.0.8154.112",
+  "pulso": {
+    "escritorio": {
+      "url": "https://rafacreadigital.com.ar/landings/pulso/",
+      "width": 1440,
+      "height": 1000,
+      "movil": false,
+      "datos": {
+        "inicial": {
+          "gramos": 300,
+          "productos": [
+            "Whey Protein Vainilla · 900 g $48.000",
+            "Creatina Monohidrato 300 g · Sin sabor $29.000",
+            "Shaker Essential Negro y lima · 600 ml $12.500"
+          ],
+          "importes": [
+            48000,
+            29000,
+            12500
+          ],
+          "lista": 89500,
+          "regla": "10% OFF · 3 productos",
+          "neto": 80550
+        },
+        "final": {
+          "gramos": 500,
+          "productos": [
+            "Whey Protein Vainilla · 900 g $48.000",
+            "Creatina Monohidrato 500 g · Sin sabor $42.000",
+            "Shaker Essential Negro y lima · 600 ml $12.500"
+          ],
+          "importes": [
+            48000,
+            42000,
+            12500
+          ],
+          "lista": 102500,
+          "regla": "10% OFF · 3 productos",
+          "neto": 92250
+        },
+        "bolso": [
+          {
+            "unidades": 3,
+            "resumen": [
+              "Productos $102.500",
+              "Descuento del 10% −$10.250",
+              "Subtotal sin envío $92.250"
+            ],
+            "valor": 92250
+          },
+          {
+            "unidades": 2,
+            "resumen": [
+              "Subtotal sin envío $90.000"
+            ],
+            "valor": 90000
+          },
+          {
+            "unidades": 3,
+            "resumen": [
+              "Productos $102.500",
+              "Descuento del 10% −$10.250",
+              "Subtotal sin envío $92.250"
+            ],
+            "valor": 92250
+          }
+        ]
+      }
+    }
+  },
+  "miga": {
+    "escritorio": {
+      "url": "https://rafacreadigital.com.ar/landings/miga/",
+      "width": 1440,
+      "height": 1000,
+      "movil": false,
+      "datos": {
+        "original": [
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3150,
+              2650
+            ],
+            "total": 5800,
+            "reparto": "$2.900 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $5.800\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$2.900 por persona en partes iguales\n\nTotal · $5.800 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 3,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso",
+              "Limonada con menta",
+              "Tarta de frutas"
+            ],
+            "subtotales": [
+              3150,
+              2650,
+              2950
+            ],
+            "total": 8750,
+            "reparto": "≈ $2.916,67 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 3 · $8.750\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\nLugar 3 · Limonada con menta + Tarta de frutas — $2.950\n≈ $2.916,67 por persona en partes iguales\n\nTotal · $8.750 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3150,
+              2650
+            ],
+            "total": 5800,
+            "reparto": "$2.900 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $5.800\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$2.900 por persona en partes iguales\n\nTotal · $5.800 ARS\nPropuesta de desayuno · Sin enviar al local"
+          }
+        ],
+        "personalizado": [
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3500,
+              2650
+            ],
+            "total": 6150,
+            "reparto": "$3.075 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $6.150\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$3.075 por persona en partes iguales\n\nTotal · $6.150 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 3,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso",
+              "Limonada con menta",
+              "Tarta de frutas"
+            ],
+            "subtotales": [
+              3500,
+              2650,
+              2950
+            ],
+            "total": 9100,
+            "reparto": "≈ $3.033,33 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 3 · $9.100\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\nLugar 3 · Limonada con menta + Tarta de frutas — $2.950\n≈ $3.033,33 por persona en partes iguales\n\nTotal · $9.100 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3500,
+              2650
+            ],
+            "total": 6150,
+            "reparto": "$3.075 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $6.150\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$3.075 por persona en partes iguales\n\nTotal · $6.150 ARS\nPropuesta de desayuno · Sin enviar al local"
+          }
+        ]
+      }
+    },
+    "movil": {
+      "url": "https://rafacreadigital.com.ar/landings/miga/",
+      "width": 390,
+      "height": 844,
+      "movil": true,
+      "datos": {
+        "original": [
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3150,
+              2650
+            ],
+            "total": 5800,
+            "reparto": "$2.900 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $5.800\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$2.900 por persona en partes iguales\n\nTotal · $5.800 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 3,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso",
+              "Limonada con menta",
+              "Tarta de frutas"
+            ],
+            "subtotales": [
+              3150,
+              2650,
+              2950
+            ],
+            "total": 8750,
+            "reparto": "≈ $2.916,67 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 3 · $8.750\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\nLugar 3 · Limonada con menta + Tarta de frutas — $2.950\n≈ $2.916,67 por persona en partes iguales\n\nTotal · $8.750 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3150,
+              2650
+            ],
+            "total": 5800,
+            "reparto": "$2.900 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $5.800\nLugar 1 · Latte suave · leche entera + Croissant — $3.150\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$2.900 por persona en partes iguales\n\nTotal · $5.800 ARS\nPropuesta de desayuno · Sin enviar al local"
+          }
+        ],
+        "personalizado": [
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3500,
+              2650
+            ],
+            "total": 6150,
+            "reparto": "$3.075 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $6.150\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$3.075 por persona en partes iguales\n\nTotal · $6.150 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 3,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso",
+              "Limonada con menta",
+              "Tarta de frutas"
+            ],
+            "subtotales": [
+              3500,
+              2650,
+              2950
+            ],
+            "total": 9100,
+            "reparto": "≈ $3.033,33 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 3 · $9.100\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\nLugar 3 · Limonada con menta + Tarta de frutas — $2.950\n≈ $3.033,33 por persona en partes iguales\n\nTotal · $9.100 ARS\nPropuesta de desayuno · Sin enviar al local"
+          },
+          {
+            "personas": 2,
+            "puestos": [
+              "Latte suave",
+              "Croissant",
+              "Cappuccino",
+              "Tostado de jamón y queso"
+            ],
+            "subtotales": [
+              3500,
+              2650
+            ],
+            "total": 6150,
+            "reparto": "$3.075 por persona",
+            "detalle": "¿Desayunamos en Miga?\n\n1 × Desayuno para 2 · $6.150\nLugar 1 · Latte suave · con avena + Croissant — $3.500\nLugar 2 · Cappuccino · leche entera + Tostado de jamón y queso — $2.650\n$3.075 por persona en partes iguales\n\nTotal · $6.150 ARS\nPropuesta de desayuno · Sin enviar al local"
+          }
+        ]
+      }
+    }
+  }
+}

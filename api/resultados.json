@@ -1,0 +1,143 @@
+{
+  "ejecucionUTC": "2026-12-29T15:21:54.984Z",
+  "cliente": "Postman CLI/1.104.0",
+  "revision": "30ca06aabb8c7c625dca3575ad6468a485ae6f00",
+  "modo": "mock",
+  "solicitudes": [
+    {
+      "metodo": "GET",
+      "ruta": "/config",
+      "http": 200,
+      "estado": "OK",
+      "cuerpo": {
+        "app_mode": "mock",
+        "openai_configurado": false,
+        "openai_model": "gpt-4o-mini"
+      },
+      "verificaciones": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "Contenido JSON",
+          "status": "passed"
+        },
+        {
+          "name": "APP_MODE en mock y sin uso de OpenAI",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/responder/price_question/direct",
+      "http": 200,
+      "estado": "OK",
+      "cuerpo": {
+        "id_mensaje": "price_question",
+        "id_estilo": "direct",
+        "mensaje": "Hola, ¿cuánto cuesta este servicio?",
+        "respuesta": "Hola. Para pasarte un precio necesito saber el alcance del servicio y el plazo esperado. Con esos datos puedo darte una estimación más clara."
+      },
+      "verificaciones": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "Contenido JSON",
+          "status": "passed"
+        },
+        {
+          "name": "Mensaje y estilo correctos",
+          "status": "passed"
+        },
+        {
+          "name": "Solicita alcance y plazo",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/responder/price_question/schedule_call",
+      "http": 400,
+      "estado": "Bad Request",
+      "cuerpo": {
+        "detail": "Este estilo no aplica al mensaje elegido"
+      },
+      "verificaciones": [
+        {
+          "name": "HTTP 400",
+          "status": "passed"
+        },
+        {
+          "name": "Contenido JSON",
+          "status": "passed"
+        },
+        {
+          "name": "Incompatibilidad explicada",
+          "status": "passed"
+        },
+        {
+          "name": "Sin respuesta comercial",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/responder/demo_request/schedule_call",
+      "http": 200,
+      "estado": "OK",
+      "cuerpo": {
+        "id_mensaje": "demo_request",
+        "id_estilo": "schedule_call",
+        "mensaje": "¿Podemos coordinar una llamada o demo rápida?",
+        "respuesta": "Coordinemos una demo rápida. Te propongo una llamada de 20 minutos para entender tu necesidad y mostrarte cómo sería el flujo."
+      },
+      "verificaciones": [
+        {
+          "name": "HTTP 200",
+          "status": "passed"
+        },
+        {
+          "name": "Contenido JSON",
+          "status": "passed"
+        },
+        {
+          "name": "Mismo estilo, otro tipo de mensaje",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/responder/price_question/no_existe",
+      "http": 404,
+      "estado": "Not Found",
+      "cuerpo": {
+        "detail": "Estilo no encontrado"
+      },
+      "verificaciones": [
+        {
+          "name": "HTTP 404",
+          "status": "passed"
+        },
+        {
+          "name": "Contenido JSON",
+          "status": "passed"
+        },
+        {
+          "name": "Se distingue un código desconocido de una combinación inválida",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "comprobaciones": {
+    "executed": 17,
+    "failed": 0
+  }
+}

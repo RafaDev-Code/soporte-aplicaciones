@@ -1,0 +1,6 @@
+{
+  "id_mensaje": "price_question",
+  "id_estilo": "direct",
+  "mensaje": "Hola, ¿cuánto cuesta este servicio?",
+  "respuesta": "Hola. Para pasarte un precio necesito saber el alcance del servicio y el plazo esperado. Con esos datos puedo darte una estimación más clara."
+}

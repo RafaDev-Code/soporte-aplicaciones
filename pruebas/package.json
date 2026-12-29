@@ -1,0 +1,7 @@
+{
+  "name": "pruebas-soporte-aplicaciones",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "test": "node recorrido.cjs" },
+  "devDependencies": { "playwright": "1.62.1" }
+}

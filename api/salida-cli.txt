@@ -1,0 +1,85 @@
+postman
+
+Soporte de aplicaciones · Reglas de respuesta
+
+Root 01 · Simulación local
+
+  GET http://127.0.0.1:8765/config [200 OK, 214 B, 14 ms]
+  Pass  HTTP 200
+  Pass  Contenido JSON
+  Pass  APP_MODE en mock y sin uso de OpenAI
+  -
+  | '{"app_mode":"mock","openai_configurado":false,"openai
+  | _model":"gpt-4o-mini"}'
+  -
+
+Root 02 · Precio y respuesta directa
+
+  GET http://127.0.0.1:8765/responder/price_question/direct [200 OK, 400 B, 3 ms]
+  Pass  HTTP 200
+  Pass  Contenido JSON
+  Pass  Mensaje y estilo correctos
+  Pass  Solicita alcance y plazo
+  -
+  | '{"id_mensaje":"price_question","id_estilo":"direct","
+  | mensaje":"Hola, ¿cuánto cuesta este servicio?","respue
+  | sta":"Hola. Para pasarte un precio necesito saber el a
+  | lcance del servicio y el plazo esperado. Con esos dato
+  | s puedo darte una estimación más clara."}'
+  -
+
+Root 03 · Precio y llamada no permitida
+
+  GET http://127.0.0.1:8765/responder/price_question/schedule_call [400 Bad Request, 201 B, 4 ms]
+  Pass  HTTP 400
+  Pass  Contenido JSON
+  Pass  Incompatibilidad explicada
+  Pass  Sin respuesta comercial
+  -
+  | '{"detail":"Este estilo no aplica al mensaje elegido"}
+  | '
+  -
+
+Root 04 · Llamada válida para una demo
+
+  GET http://127.0.0.1:8765/responder/demo_request/schedule_call [200 OK, 401 B, 2 ms]
+  Pass  HTTP 200
+  Pass  Contenido JSON
+  Pass  Mismo estilo, otro tipo de mensaje
+  -
+  | '{"id_mensaje":"demo_request","id_estilo":"schedule_ca
+  | ll","mensaje":"¿Podemos coordinar una llamada o demo r
+  | ápida?","respuesta":"Coordinemos una demo rápida. Te p
+  | ropongo una llamada de 20 minutos para entender tu nec
+  | esidad y mostrarte cómo sería el flujo."}'
+  -
+
+Root 05 · Estilo inexistente
+
+  GET http://127.0.0.1:8765/responder/price_question/no_existe [404 Not Found, 179 B, 3 ms]
+  Pass  HTTP 404
+  Pass  Contenido JSON
+  Pass  Se distingue un código desconocido de una combinación inválida
+  -
+  | '{"detail":"Estilo no encontrado"}'
+  -
+
+-------------------------------------------------------------------
+|                         |          executed |            failed |
+--------------------------+-------------------+--------------------
+|              iterations |                 1 |                 0 |
+--------------------------+-------------------+--------------------
+|                requests |                 5 |                 0 |
+--------------------------+-------------------+--------------------
+|            test-scripts |                 5 |                 0 |
+--------------------------+-------------------+--------------------
+|      prerequest-scripts |                 0 |                 0 |
+--------------------------+-------------------+--------------------
+|              assertions |                17 |                 0 |
+-------------------------------------------------------------------
+| total run duration: 106 ms                                      |
+-------------------------------------------------------------------
+| total data received: 682 B (approx)                             |
+-------------------------------------------------------------------
+| average response time: 5 ms [min: 2 ms, max: 14 ms, s.d.: 4 ms] |
+-------------------------------------------------------------------
