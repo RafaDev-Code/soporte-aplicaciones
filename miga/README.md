@@ -34,6 +34,8 @@ Las dos vistas coincidieron en productos, subtotales, total, reparto y texto par
 
 **Punto a aclarar al capacitar.** «Armá tu desayuno» abre una mesa individual. La guía empieza con el acceso directo a «Para compartir» y el nombre exacto del botón para dos. Si alguien ve un solo lugar, puede elegir **2** en «¿Para cuántos?».
 
+**Comprobación del 30/12/2026.** Abrí la mesa individual y seleccioné **2** sin volver a la portada. Se recuperaron los mismos desayunos por $3.150 y $2.650, con un total de $5.800. El recorrido automatizado también comparó el texto para compartir en escritorio y móvil emulado. La guía ahora incluye ese atajo.
+
 Si el tercer lugar siguiera en el detalle, conservaría la captura de la mesa y el texto de la propuesta. Ese contraste permite ubicar si falló la selección o la preparación del resumen.
 
 [Resultados de ambas vistas](../pruebas/observaciones.json) · [Prueba reproducible](../pruebas/README.md)

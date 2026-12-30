@@ -111,7 +111,14 @@ async function miga(p,formato) {
   // El cambio de leche detectaría si se perdieron selecciones y se volvieron a cargar valores iniciales.
   await modal.locator('#milk').selectOption({label:'Avena (+$350)'});
   const personalizado=await ciclo(350,false);
-  return {original,personalizado};
+  // La portada abre una mesa individual. Probamos la salida de la guía sin reiniciar la página.
+  await click(p,'Cerrar');
+  await p.locator('button.btn[data-do="build"]').click();
+  assert.equal(await modal.locator('[data-do="guest"][aria-pressed="true"]').innerText(),'1');
+  await click(p,'2 personas');
+  const desdeIndividual=await tomar(2,0,false);
+  assert.deepEqual(desdeIndividual,original[0]);
+  return {original,personalizado,desdeIndividual};
 }
 
 (async()=>{
